@@ -1,5 +1,5 @@
-const RESUME_URL = "resume.pdf"; 
-const CREDLY_URL = ""; 
+const RESUME_URL = "resume.pdf";
+const CREDLY_URL = "";
 
 const certificates = [
     {
@@ -130,7 +130,6 @@ const skills = [
     }
 ];
 
-// For each project you can add: github (code link), live (demo link), image (screenshot path)
 const projects = [
     {
         id: "seat",
@@ -155,7 +154,7 @@ const projects = [
         tech: ["HTML", "CSS", "JavaScript", "Fetch API", "REST API"],
         flow: ["Browser UI", "Fetch API", "REST API /exam-seats", "Database"],
         github: "",
-        live: "",
+        live: "https://guexamseatfinder.vercel.app/",
         image: ""
     },
     {
@@ -195,6 +194,13 @@ const codingProfiles = [
         label: "CODING PLATFORM"
     },
     {
+        logo: "GFG",
+        name: "GeeksforGeeks",
+        text: "Solving practice problems and learning core CS concepts.",
+        url: "https://www.geeksforgeeks.org/profile/akashguptaxa",
+        label: "CODING PLATFORM"
+    },
+    {
         logo: '<i class="fa-brands fa-github"></i>',
         name: "GitHub",
         text: "Explore my projects, code and development journey.",
@@ -203,17 +209,11 @@ const codingProfiles = [
     }
 ];
 
-
-// ---------- small helpers ----------
-
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-
-// ---------- build the sections from the data ----------
 
 function renderSkills() {
     $("#skillsGrid").innerHTML = skills.map(group => `
@@ -230,7 +230,6 @@ function renderSkills() {
 
 function renderProjects() {
     $("#projectsList").innerHTML = projects.map((project, index) => {
-        // show the screenshot if there is one, otherwise the big icon
         const visual = project.image
             ? `<div class="project-visual has-img">
                    <img src="${project.image}" alt="${project.title} screenshot" loading="lazy">
@@ -325,9 +324,6 @@ renderCoding();
 addResumeButton();
 $("#year").textContent = new Date().getFullYear();
 
-
-// ---------- dark / light theme ----------
-
 const themeBtn = $("#themeBtn");
 
 function setTheme(theme) {
@@ -335,13 +331,11 @@ function setTheme(theme) {
     themeBtn.innerHTML = `<i class="fa-solid fa-${theme === "dark" ? "sun" : "moon"}"></i>`;
     themeBtn.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
 
-    // browser bar colour on phones
     $('meta[name="theme-color"]').content = theme === "dark" ? "#0b1020" : "#f5f7fb";
 
     try {
         localStorage.setItem("theme", theme);
     } catch (error) {
-        // storage blocked, ignore
     }
 }
 
@@ -349,7 +343,6 @@ let savedTheme = null;
 try {
     savedTheme = localStorage.getItem("theme");
 } catch (error) {
-    // storage blocked, ignore
 }
 
 const systemTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
@@ -358,9 +351,6 @@ setTheme(savedTheme || systemTheme);
 themeBtn.addEventListener("click", () => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
-
-
-// ---------- mobile menu ----------
 
 const navMenu = $("#navMenu");
 const menuBtn = $("#menuBtn");
@@ -373,9 +363,6 @@ function setMenu(open) {
 
 menuBtn.addEventListener("click", () => setMenu(!navMenu.classList.contains("open")));
 $$(".nav-link").forEach(link => link.addEventListener("click", () => setMenu(false)));
-
-
-// ---------- navbar, back to top, progress bar ----------
 
 const navbar = $("#navbar");
 const backTop = $("#backTop");
@@ -401,7 +388,6 @@ backTop.addEventListener("click", () => {
     scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 });
 
-// highlight the nav link of the section we are looking at
 const navLinks = $$(".nav-link");
 
 const sectionObserver = new IntersectionObserver(entries => {
@@ -415,9 +401,6 @@ const sectionObserver = new IntersectionObserver(entries => {
 
 $$("main section[id]").forEach(section => sectionObserver.observe(section));
 
-
-// ---------- typing text in the hero ----------
-
 const typingText = $("#typingText");
 const typingWords = ["Java", "Spring Boot", "DSA", "AI/ML"];
 let wordIndex = 0;
@@ -428,14 +411,12 @@ function typeLoop() {
     const word = typingWords[wordIndex];
     typingText.textContent = word.slice(0, charIndex);
 
-    // finished typing the word, wait a bit and start deleting
     if (!deleting && charIndex === word.length) {
         deleting = true;
         setTimeout(typeLoop, 1400);
         return;
     }
 
-    // finished deleting, go to the next word
     if (deleting && charIndex === 0) {
         deleting = false;
         wordIndex = (wordIndex + 1) % typingWords.length;
@@ -446,9 +427,6 @@ function typeLoop() {
 }
 
 if (!reduceMotion) typeLoop();
-
-
-// ---------- number counters ----------
 
 function countUp(element) {
     const target = Number(element.dataset.count);
@@ -463,7 +441,7 @@ function countUp(element) {
 
     function step(now) {
         const progress = Math.min((now - startTime) / 1000, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // slows down at the end
+        const eased = 1 - Math.pow(1 - progress, 3);
         element.textContent = Math.round(target * eased) + suffix;
         if (progress < 1) requestAnimationFrame(step);
     }
@@ -471,10 +449,6 @@ function countUp(element) {
     requestAnimationFrame(step);
 }
 
-
-// ---------- fade in when scrolled into view ----------
-
-// small delay between cards in the same grid so they appear one by one
 ["#skillsGrid", "#certGrid", "#codingGrid"].forEach(selector => {
     $$(`${selector} .reveal`).forEach((card, i) => {
         card.style.transitionDelay = `${i * 90}ms`;
@@ -492,11 +466,11 @@ const revealObserver = new IntersectionObserver(entries => {
 
 $$(".reveal").forEach(element => revealObserver.observe(element));
 
-
-// ---------- project popup ----------
-
 const projectModal = $("#projectModal");
-let projectFocus = null; // remember what was focused so we can go back to it
+const modalActions = document.createElement("div");
+modalActions.className = "modal-actions";
+($(".modal-box", projectModal) || projectModal).append(modalActions);
+let projectFocus = null;
 
 function openProject(id) {
     const project = projects.find(p => p.id === id);
@@ -513,6 +487,12 @@ function openProject(id) {
         .map(step => `<span>${step}</span>`)
         .join('<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>');
 
+    modalActions.innerHTML = project.live
+        ? `<a class="project-btn live" href="${project.live}" target="_blank" rel="noopener noreferrer">
+               Visit <i class="fa-solid fa-arrow-up-right-from-square"></i>
+           </a>`
+        : "";
+
     projectModal.classList.add("open");
     document.body.classList.add("lock");
     $(".modal-close", projectModal).focus();
@@ -523,9 +503,6 @@ function closeProject() {
     document.body.classList.remove("lock");
     if (projectFocus) projectFocus.focus();
 }
-
-
-// ---------- certificate popup ----------
 
 const certModal = $("#certModal");
 let certFocus = null;
@@ -566,9 +543,6 @@ function closeCert() {
     if (certFocus) certFocus.focus();
 }
 
-
-// ---------- clicks and keyboard for both popups ----------
-
 document.addEventListener("click", event => {
     const projectBtn = event.target.closest("[data-project]");
     if (projectBtn) openProject(projectBtn.dataset.project);
@@ -585,9 +559,6 @@ document.addEventListener("keydown", event => {
     if (certModal.classList.contains("open")) closeCert();
 });
 
-
-// ---------- extra effects (decorations in the hero) ----------
-
 const hero = $("#home");
 const heroArt = $(".hero-art");
 
@@ -598,35 +569,25 @@ function makeDiv(className) {
     return div;
 }
 
-// background grid
 hero.prepend(makeDiv("hero-grid"));
 
-// two rotating rings behind the AK card
 if (heroArt) {
     heroArt.prepend(makeDiv("orbit o2"), makeDiv("orbit o1"));
 
-    // each floating card moves a different amount with the mouse
     const depths = [26, -20, 32];
     $$(".floating-card", heroArt).forEach((card, i) => {
         card.style.setProperty("--d", `${depths[i]}px`);
     });
 }
 
-// scrolling technology strip under the hero
 const marqueeWords = ["Java", "Spring Boot", "MySQL", "Python", "DSA", "REST APIs", "JDBC", "AI/ML", "Git & GitHub", "JavaScript"];
 const marqueeGroup = `<div>${marqueeWords.map(word => `<span>${word}</span>`).join("")}</div>`;
 
 const marquee = makeDiv("marquee");
-// the group is repeated twice so the loop has no gap
 marquee.innerHTML = `<div class="marquee-track">${marqueeGroup}${marqueeGroup}</div>`;
 hero.after(marquee);
 
-
-// ---------- mouse effects (desktop only) ----------
-
 if (!reduceMotion && hasMouse) {
-
-    // soft glow that follows the cursor
     const glow = makeDiv("cursor-glow");
     document.body.append(glow);
 
@@ -641,7 +602,6 @@ if (!reduceMotion && hasMouse) {
     }, { passive: true });
 
     function moveGlow() {
-        // move 12% of the distance each frame, so it follows smoothly
         glowX += (mouseX - glowX) * 0.12;
         glowY += (mouseY - glowY) * 0.12;
         glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
@@ -649,7 +609,6 @@ if (!reduceMotion && hasMouse) {
     }
     moveGlow();
 
-    // tilt the AK card towards the mouse
     if (heroArt) {
         hero.addEventListener("pointermove", event => {
             const box = hero.getBoundingClientRect();
@@ -662,6 +621,7 @@ if (!reduceMotion && hasMouse) {
             heroArt.style.setProperty("--py", 0);
         });
     }
+
     const spotlightCards = ".skill-card, .project-card, .timeline-content, .stat-box, .coding-card, .cert-card, .contact-links a";
     const magneticItems = ".btn, .project-btn, .hero-socials a";
     let activeMagnet = null;
@@ -674,7 +634,6 @@ if (!reduceMotion && hasMouse) {
             card.style.setProperty("--my", `${event.clientY - box.top}px`);
         }
 
-        
         const magnet = event.target.closest(magneticItems);
         if (activeMagnet && activeMagnet !== magnet) {
             activeMagnet.style.translate = "";
